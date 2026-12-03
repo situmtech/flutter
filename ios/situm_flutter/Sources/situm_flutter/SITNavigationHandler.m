@@ -39,28 +39,38 @@ static const NSTimeInterval kMinNavigationUpdateInterval = 1.0;
 #pragma mark - SITNavigationDelegate methods
 
 - (void)navigationManager:(id<SITNavigationInterface> _Nonnull)navigationManager destinationReachedOnRoute:(SITRoute * _Nonnull)route {
+#ifdef DEBUG
     NSLog(@"Navigation-> Destination Reached");
+#endif
     [self.channel invokeMethod:@"onNavigationDestinationReached" arguments: [route toDictionary]];
 }
 
 - (void)navigationManager:(id<SITNavigationInterface> _Nonnull)navigationManager didFailWithError:(NSError * _Nonnull)error {
+#ifdef DEBUG
     NSLog(@"Navigation-> Failed");
+#endif
 }
 
 - (void)navigationManager:(id<SITNavigationInterface> _Nonnull)navigationManager didUpdateProgress:(SITNavigationProgress * _Nonnull)progress onRoute:(SITRoute * _Nonnull)route {
+#ifdef DEBUG
     NSLog(@"Navigation-> User Updated Progress");
+#endif
     [self.channel invokeMethod:@"onNavigationProgress" arguments: [progress toDictionary]];
 }
 
 - (void)navigationManager:(id<SITNavigationInterface> _Nonnull)navigationManager userOutsideRoute:(SITRoute * _Nonnull)route {
+#ifdef DEBUG
     NSLog(@"Navigation-> User Outside Route");
+#endif
     [self.channel invokeMethod:@"onUserOutsideRoute" arguments: nil];
 }
 
 - (void)navigationManager:(id<SITNavigationInterface>)navigationManager
           didStartOnRoute:(SITRoute *)route
 {
+#ifdef DEBUG
     NSLog(@"Navigation-> Started route");
+#endif
     [self.channel invokeMethod:@"onNavigationStart"
                      arguments:route.toDictionary];
 }
@@ -68,7 +78,9 @@ static const NSTimeInterval kMinNavigationUpdateInterval = 1.0;
 - (void)navigationManager:(id<SITNavigationInterface>)navigationManager
          didCancelOnRoute:(SITRoute *)route
 {
+#ifdef DEBUG
     NSLog(@"Navigation-> Canceled route");
+#endif
     [self.channel invokeMethod:@"onNavigationCancellation"
                      arguments:nil];
 }
