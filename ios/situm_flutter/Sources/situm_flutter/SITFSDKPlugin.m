@@ -567,7 +567,9 @@ SITRealtimeUpdateInterval createRealtimeUpdateInterval(NSString *name) {
 
 - (void)locationManager:(id<SITLocationInterface> _Nonnull)locationManager
       didUpdateLocation:(SITLocation * _Nonnull)location {
+#ifdef DEBUG
     NSLog(@"location Manager on location: %@", location);
+#endif
     NSDictionary *args = location.toDictionary;
     [self.channel invokeMethod:@"onLocationChanged" arguments:args];
 }
