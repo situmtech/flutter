@@ -2,7 +2,7 @@ part of '../wayfinding.dart';
 
 abstract class MessageHandler {
   factory MessageHandler(String type) {
-    debugPrint("GOT MESSAGE WITH type: $type");
+    debugLog("GOT MESSAGE WITH type: $type");
     switch (type) {
       case WV_MESSAGE_MAP_IS_READY:
         return MapIsReadyHandler();
@@ -25,7 +25,7 @@ abstract class MessageHandler {
       case WV_VIEWER_NAVIGATION_STOPPED:
         return ViewerNavigationMessageHandler();
       default:
-        debugPrint("EmptyMessageHandler handles message of type: $type");
+        debugLog("EmptyMessageHandler handles message of type: $type");
         return EmptyMessageHandler();
     }
   }
@@ -43,7 +43,7 @@ class EmptyMessageHandler implements MessageHandler {
     Map<String, dynamic> payload,
   ) {
     // Do nothing.
-    debugPrint("EmptyMessageHandler handles message from map-viewer: $payload");
+    debugLog("EmptyMessageHandler handles message from map-viewer: $payload");
   }
 }
 
