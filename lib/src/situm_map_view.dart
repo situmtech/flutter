@@ -77,13 +77,10 @@ class _MapViewState extends State<MapView> {
             _displayBlankScreen(false);
           })
           ..setOnPageFinished((String url) {
-            if (kDebugMode) {
-              debugPrint("Situm> WYF> Page loaded.");
-            }
+            debugLog("Situm> WYF> Page loaded.");
           })
           ..setOnWebResourceError((WebResourceError error) {
-            if (kDebugMode) {
-              debugPrint('''
+            debugLog('''
               Page resource error:
                 code: ${error.errorCode}
                 description: ${error.description}
@@ -91,7 +88,6 @@ class _MapViewState extends State<MapView> {
                 isForMainFrame: ${error.isForMainFrame}
                 url: ${error.url}
             ''');
-            }
             if (error.isForMainFrame == true &&
                 ConnectionErrors.values.contains(error.errorCode)) {
               setState(() {
@@ -111,9 +107,7 @@ class _MapViewState extends State<MapView> {
             return NavigationDecision.prevent;
           })
           ..setOnUrlChange((UrlChange change) {
-            if (kDebugMode) {
-              debugPrint('url change to ${change.url}');
-            }
+            debugLog('url change to ${change.url}');
           }),
       )
       ..addJavaScriptChannel(JavaScriptChannelParams(
@@ -130,11 +124,7 @@ class _MapViewState extends State<MapView> {
       ))
       ..setOnPlatformPermissionRequest(
         (PlatformWebViewPermissionRequest request) {
-          if (kDebugMode) {
-            debugPrint(
-              'requesting permissions for ${request.types.map((WebViewPermissionResourceType type) => type.name)}',
-            );
-          }
+          debugLog('requesting permissions for ${request.types.map((WebViewPermissionResourceType type) => type.name)}');
           request.grant();
         },
       );
