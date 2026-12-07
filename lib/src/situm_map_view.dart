@@ -77,10 +77,10 @@ class _MapViewState extends State<MapView> {
             _displayBlankScreen(false);
           })
           ..setOnPageFinished((String url) {
-            debugPrint("Situm> WYF> Page loaded.");
+            debugLog("Situm> WYF> Page loaded.");
           })
           ..setOnWebResourceError((WebResourceError error) {
-            debugPrint('''
+            debugLog('''
               Page resource error:
                 code: ${error.errorCode}
                 description: ${error.description}
@@ -107,7 +107,7 @@ class _MapViewState extends State<MapView> {
             return NavigationDecision.prevent;
           })
           ..setOnUrlChange((UrlChange change) {
-            debugPrint('url change to ${change.url}');
+            debugLog('url change to ${change.url}');
           }),
       )
       ..addJavaScriptChannel(JavaScriptChannelParams(
@@ -124,9 +124,7 @@ class _MapViewState extends State<MapView> {
       ))
       ..setOnPlatformPermissionRequest(
         (PlatformWebViewPermissionRequest request) {
-          debugPrint(
-            'requesting permissions for ${request.types.map((WebViewPermissionResourceType type) => type.name)}',
-          );
+          debugLog('requesting permissions for ${request.types.map((WebViewPermissionResourceType type) => type.name)}');
           request.grant();
         },
       );
