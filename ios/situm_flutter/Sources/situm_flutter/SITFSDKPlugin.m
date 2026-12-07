@@ -135,7 +135,9 @@ const NSString* RESULTS_KEY = @"results";
     NSString *situmApiKey = call.arguments[@"situmApiKey"];
     
     if (!situmUser || !situmApiKey) {
+#ifdef DEBUG
         NSLog(@"error providing credentials");
+#endif
         // TODO: Send error to dart
     }
     
@@ -196,7 +198,9 @@ const NSString* RESULTS_KEY = @"results";
     NSString *situmApiKey = call.arguments[@"situmApiKey"];
     
     if (!situmUser || !situmApiKey) {
+#ifdef DEBUG
         NSLog(@"error providing credentials");
+#endif
         // TODO: Send error to dart
     }
     
@@ -210,7 +214,9 @@ const NSString* RESULTS_KEY = @"results";
     NSString *situmPass = call.arguments[@"situmPass"];
 
     if (!situmUser || !situmPass) {
+#ifdef DEBUG
         NSLog(@"error providing credentials");
+#endif
         result([FlutterError errorWithCode:@"INVALID_CREDENTIALS" message:@"Error providing credentials" details:nil]);
         return;
     }
@@ -309,12 +315,16 @@ SITRealtimeUpdateInterval createRealtimeUpdateInterval(NSString *name) {
     }
     NSString *useBle = arguments[@"useBle"];
     if (![SITFSDKUtils isNullArgument:useBle]){
+#ifdef DEBUG
         NSLog(@"Situm> SDK> LocationRequest> Set useBle: %d", [useBle boolValue]);
+#endif
         locationRequest.useBle = [useBle boolValue];
     }
     NSString *useGps = arguments[@"useGps"];
     if (![SITFSDKUtils isNullArgument:useGps]){
+#ifdef DEBUG
         NSLog(@"Situm> SDK> LocationRequest> Set useGps: %d", [useGps boolValue]);
+#endif
         locationRequest.useGps = [useGps boolValue];
     }
     return locationRequest;
@@ -554,7 +564,9 @@ SITRealtimeUpdateInterval createRealtimeUpdateInterval(NSString *name) {
 - (void)locationManager:(id<SITLocationInterface> _Nonnull)locationManager
        didFailWithError:(NSError * _Nullable)error {
     
+#ifdef DEBUG
     NSLog(@"location Manager on error: %@", error);
+#endif
     
     NSMutableDictionary *args = [NSMutableDictionary new];
 
@@ -567,14 +579,18 @@ SITRealtimeUpdateInterval createRealtimeUpdateInterval(NSString *name) {
 
 - (void)locationManager:(id<SITLocationInterface> _Nonnull)locationManager
       didUpdateLocation:(SITLocation * _Nonnull)location {
+#ifdef DEBUG
     NSLog(@"location Manager on location: %@", location);
+#endif
     NSDictionary *args = location.toDictionary;
     [self.channel invokeMethod:@"onLocationChanged" arguments:args];
 }
 
 - (void)locationManager:(id<SITLocationInterface> _Nonnull)locationManager
          didUpdateState:(SITLocationState)state {
+#ifdef DEBUG
     NSLog(@"location Manager on state: %ld", state);
+#endif
     NSMutableDictionary *args = [NSMutableDictionary new];
     SITEnumMapper *enumMapper = [SITEnumMapper new];
     args[@"statusName"] = [enumMapper mapLocationStateToString:state];
@@ -588,12 +604,16 @@ didInitiatedWithRequest:(SITLocationRequest *)request
 }
 
 - (void)didEnteredGeofences:(NSArray<SITGeofence *> *)geofences {
+#ifdef DEBUG
     NSLog(@"location Manager did entered geofences");
+#endif
     [self.channel invokeMethod:@"onEnteredGeofences" arguments: [SITFSDKUtils toArrayDict: geofences]];
 }
 
 - (void)didExitedGeofences:(NSArray<SITGeofence *> *)geofences {
+#ifdef DEBUG
     NSLog(@"location Manager did exited geofences");
+#endif
     [self.channel invokeMethod:@"onExitedGeofences" arguments: [SITFSDKUtils toArrayDict: geofences]];
 }
 

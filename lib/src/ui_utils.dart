@@ -91,3 +91,10 @@ Widget _buildRetryScreen(Function onErrorRetryLoad) {
     ),
   );
 }
+
+/// Prints [message] only in debug mode. No-op in profile and release builds.
+void debugLog(String message) {
+  if (kDebugMode) {
+    debugPrint(message);
+  }
+}

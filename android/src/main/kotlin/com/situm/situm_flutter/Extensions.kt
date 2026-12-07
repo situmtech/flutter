@@ -1,6 +1,5 @@
 package com.situm.situm_flutter
 
-import android.util.Log
 import es.situm.sdk.communication.CommunicationManager
 import es.situm.sdk.error.Error
 import es.situm.sdk.location.ForegroundServiceNotificationOptions
@@ -34,30 +33,18 @@ fun LocationRequest.Builder.fromArguments(args: Map<String, Any>): LocationReque
     if (args.containsKey("buildingIdentifier")) {
         val buildingIdentifier = args["buildingIdentifier"] as String?
         if (buildingIdentifier.isValidIdentifier() || buildingIdentifier.isGlobalModeIdentifier()) {
-            Log.d(
-                "SDK>",
-                "Situm> SDK> LocationRequest> Set buildingIdentifier: $buildingIdentifier"
-            )
             buildingIdentifier(buildingIdentifier!!)
         }
     }
     if (args.containsKey("useDeadReckoning")) {
         val useDeadReckoning = args["useDeadReckoning"] as Boolean?
         if (useDeadReckoning != null) {
-            Log.d(
-                "SDK>",
-                "Situm> SDK> LocationRequest> Set useDeadReckoning: ${args["useDeadReckoning"]}"
-            )
             useDeadReckoning(useDeadReckoning)
         }
     }
     if (args.containsKey("useForegroundService")) {
         val useForegroundService = args["useForegroundService"] as Boolean?
         if (useForegroundService != null) {
-            Log.d(
-                "SDK>",
-                "Situm> SDK> LocationRequest> Set useForegroundService: ${args["useForegroundService"]}"
-            )
             useForegroundService(useForegroundService)
         }
     }
@@ -67,10 +54,6 @@ fun LocationRequest.Builder.fromArguments(args: Map<String, Any>): LocationReque
         if (fgsNotificationOptionsMap != null) {
             val fgsNotificationOptions =
                 ForegroundServiceNotificationOptions.fromMap(fgsNotificationOptionsMap)
-            Log.d(
-                "SDK>",
-                "Situm> SDK> LocationRequest> Set foregroundServiceNotificationOptions: $fgsNotificationOptions"
-            )
             foregroundServiceNotificationOptions(fgsNotificationOptions)
         }
     }
@@ -102,21 +85,14 @@ fun LocationRequest.Builder.fromArguments(args: Map<String, Any>): LocationReque
         val diagnosticsOptionsMap = args["diagnosticsOptions"] as Map<String, Any>
         val diagnosticsOptions = DiagnosticsOptions.fromMap(diagnosticsOptionsMap)
         diagnosticsOptions(diagnosticsOptions)
-        Log.d(
-            "SDK>",
-            "Situm> SDK> LocationRequest> diagnosticsOptions: $diagnosticsOptions - Upload? -> ${diagnosticsOptions.isUploadDiagnosticsData}"
-        )
     }
     args["useWifi"]?.let {
-        Log.d("SDK>", "Situm> SDK> LocationRequest> Set useWifi: $it")
         useWifi(it as Boolean)
     }
     args["useBle"]?.let {
-        Log.d("SDK>", "Situm> SDK> LocationRequest> Set useBle: $it")
         useBle(it as Boolean)
     }
     args["useGps"]?.let {
-        Log.d("SDK>", "Situm> SDK> LocationRequest> Set useGps: $it")
         useGps(it as Boolean)
     }
     return this
