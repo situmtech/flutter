@@ -55,7 +55,7 @@ kotlin {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.4.1'
-    implementation ('es.situm:situm-sdk:3.40.4@aar') {
+    implementation ('es.situm:situm-sdk:3.40.5@aar') {
         transitive = true
     }
 }
