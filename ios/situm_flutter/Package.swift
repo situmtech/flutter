@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/situmtech/situm-sdk-spm", exact: "3.43.0")
+        .package(url: "https://github.com/situmtech/situm-sdk-spm", exact: "3.44.0")
     ],
     targets: [
         .target(
