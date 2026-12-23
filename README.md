@@ -83,6 +83,13 @@ dependencies. Flutter 4.0.0 and later enables Swift Package Manager by default.
 
 If your project uses CocoaPods:
 
+> [!IMPORTANT]
+>
+> CocoaPods no longer accepts new releases, so the CocoaPods integration is
+> frozen on native iOS SDK `3.42.4`. Newer native SDK versions are only
+> available through Swift Package Manager. We recommend migrating to Swift
+> Package Manager.
+
 1. Remove the "use_frameworks!" directive in the `Podfile` of your iOS project.
 
 2. Run `pod install` or `pod update` to bring the dependencies to your project.
