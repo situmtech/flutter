@@ -64,7 +64,18 @@ Building createBuilding(Map map) {
       userIdentifier: map["userIdentifier"],
       customFields: Map<String, dynamic>.from(map["customFields"]),
       createdAt: map["createdAt"],
-      updatedAt: map["updatedAt"]);
+      updatedAt: map["updatedAt"],
+      positioningModelInfo:
+          createPositioningModelInfo(map["positioningModelInfo"]));
+}
+
+PositioningModelInfo createPositioningModelInfo(Map? map) {
+  final updatedAt = DateTime.tryParse(map?["updatedAt"]?.toString() ?? "");
+  // Unparseable date: treat as no model, so isValid() is false.
+  return PositioningModelInfo(
+    identifier: updatedAt == null ? "" : map?["identifier"]?.toString() ?? "",
+    updatedAt: updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+  );
 }
 
 Poi createPoi(Map map) {

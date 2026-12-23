@@ -644,6 +644,7 @@ class Building extends NamedResource {
   final Map<String, dynamic> customFields;
   final String createdAt;
   final String updatedAt;
+  final PositioningModelInfo positioningModelInfo;
 
   Building({
     required super.identifier,
@@ -661,6 +662,7 @@ class Building extends NamedResource {
     required this.customFields,
     required this.createdAt,
     required this.updatedAt,
+    required this.positioningModelInfo,
   });
 
   @override
@@ -679,7 +681,25 @@ class Building extends NamedResource {
         "userIdentifier": userIdentifier,
         "customFields": customFields,
         "createdAt": createdAt,
-        "updatedAt": updatedAt
+        "updatedAt": updatedAt,
+        "positioningModelInfo": positioningModelInfo.toMap()
+      };
+}
+
+/// Identifier and last update date of a [Building]'s positioning model.
+class PositioningModelInfo {
+  final String identifier;
+  final DateTime updatedAt;
+
+  PositioningModelInfo({required this.identifier, required this.updatedAt});
+
+  /// Whether the building has a positioning model. Native SDKs send "" or "-1"
+  /// as identifier when it has none.
+  bool isValid() => identifier.isNotEmpty && identifier != "-1";
+
+  Map<String, dynamic> toMap() => {
+        "identifier": identifier,
+        "updatedAt": updatedAt.toUtc().toIso8601String()
       };
 }
 
