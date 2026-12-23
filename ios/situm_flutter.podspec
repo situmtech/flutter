@@ -16,7 +16,9 @@ Pod::Spec.new do |s|
   s.source_files = 'situm_flutter/Sources/situm_flutter/**/*.{h,m}'
   s.public_header_files = 'situm_flutter/Sources/situm_flutter/include/situm_flutter/**/*.h'
   s.dependency 'Flutter'
-  s.dependency 'SitumSDK', '~> 3.44.0'
+  # CocoaPods trunk no longer accepts new releases: 3.42.4 is the last version
+  # on CocoaPods. Newer versions are only available through SPM. Do not change it.
+  s.dependency 'SitumSDK', '3.42.4'
   s.platform = :ios, '16.0'
 
   # Flutter.framework does not contain a i386 slice.
