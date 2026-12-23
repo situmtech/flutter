@@ -688,7 +688,11 @@ class Building extends NamedResource {
 
 /// Identifier and last update date of a [Building]'s positioning model.
 class PositioningModelInfo {
+  /// Positioning model identifier. Empty or "-1" if the building has none.
   final String identifier;
+
+  /// Last update of the model. In [toMap] it is serialized as a UTC ISO-8601
+  /// string, e.g. "2026-12-22T10:30:05.000Z".
   final DateTime updatedAt;
 
   PositioningModelInfo({required this.identifier, required this.updatedAt});
